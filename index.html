@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Автошкола ЛОГОС | Манас — Күнүмдүк ЖКЭ (ПДД) Тест</title>
+  <meta name="claude:search" content="Кыргыз Республикасынын жол эрежеси боюнча 5 суроолук кыргызча-орусча тест. Жоопту басканда туура-туура эмеси жана түшүндүрмөсү чыгат. Тест ПДД, ЖКЭ, автомектеп.">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222222;
+      line-height: 1.45;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .brand-header {
+      background-color: #222222;
+      color: #ffffff;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: #cccccc;
+      margin-top: 2px;
+    }
+
+    .brand-badge {
+      background-color: #5cb85c;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .daily-banner {
+      background-color: #eef5fc;
+      border: 1px solid #d0e2f5;
+      color: #1e4e79;
+      padding: 8px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .no-image-box {
+      width: 100%;
+      min-height: 125px;
+      background-color: #f7f7f7;
+      border: 1px solid #eeeeee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .no-image-text-ky {
+      font-size: 22px;
+      font-weight: 600;
+      color: #555555;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .no-image-text-ru {
+      font-size: 13px;
+      font-weight: 400;
+      color: #888888;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .question-meta {
+      font-size: 12px;
+      color: #777777;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .question-box {
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 10px;
+    }
+
+    .question-ky {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f1f1f;
+      margin-bottom: 4px;
+    }
+
+    .question-ru {
+      font-size: 13px;
+      font-weight: 400;
+      color: #666666;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #f4f4f4;
+      border: none;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background-color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(.locked) {
+      background-color: #eaeaea;
+    }
+
+    .option-btn.locked {
+      cursor: default;
+    }
+
+    .radio-circle {
+      width: 15px;
+      height: 15px;
+      min-width: 15px;
+      border-radius: 50%;
+      border: 1.5px solid #cccccc;
+      background-color: #ffffff;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radio-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: transparent;
+    }
+
+    .option-texts {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .opt-ky {
+      font-size: 15px;
+      color: #222222;
+      font-weight: 500;
+    }
+
+    .opt-ru {
+      font-size: 12.5px;
+      color: #666666;
+      font-weight: 400;
+    }
+
+    .option-btn.correct {
+      background-color: #5cb85c;
+    }
+
+    .option-btn.correct .opt-ky {
+      color: #ffffff;
+    }
+
+    .option-btn.correct .opt-ru {
+      color: #e8f7e8;
+    }
+
+    .option-btn.correct .radio-circle {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .option-btn.correct .radio-dot {
+      background-color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background-color: #eb6b6b;
+    }
+
+    .option-btn.wrong .opt-ky {
+      color: #ffffff;
+    }
+
+    .option-btn.wrong .opt-ru {
+      color: #fde8e8;
+    }
+
+    .option-btn.wrong .radio-circle {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .option-btn.wrong .radio-dot {
+      background-color: #ffffff;
+    }
+
+    .next-btn {
+      width: 100%;
+      background-color: #363636;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    .next-btn:active {
+      background-color: #222222;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-bottom: 12px;
+      border: 1px solid #e2e2e2;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-header {
+      background-color: #595959;
+      color: #ffffff;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 7px 10px;
+    }
+
+    .explanation-body {
+      background-color: #f7f7f7;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .exp-ky {
+      font-size: 14px;
+      color: #222222;
+      margin-bottom: 5px;
+    }
+
+    .exp-ru {
+      font-size: 12.5px;
+      color: #666666;
+    }
+
+    .pagination-bar {
+      background-color: #363636;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 8px;
+      user-select: none;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 30px;
+      height: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+
+    .page-btn.active {
+      background-color: #2b6cb0;
+      color: #ffffff;
+    }
+
+    .page-btn.answered-correct {
+      border-bottom: 3px solid #5cb85c;
+    }
+
+    .page-btn.answered-wrong {
+      border-bottom: 3px solid #eb6b6b;
+    }
+
+    .result-card {
+      display: none;
+      background-color: #f7f7f7;
+      border: 1px solid #e0e0e0;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .result-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #222222;
+    }
+
+    .result-score {
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: #333333;
+    }
+
+    .promo-box {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #222222;
+      line-height: 1.5;
+    }
+
+    .promo-box strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .contact-list {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #444444;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .restart-btn {
+      background-color: #5cb85c;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      max-width: 280px;
+      font-family: inherit;
+    }
+
+    .new-mix-btn {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      border: none;
+      padding: 11px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      max-width: 280px;
+      font-family: inherit;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #777777;
+    }
+
+    @media (max-width: 480px) {
+      .no-image-box {
+        min-height: 105px;
+      }
+      .no-image-text-ky {
+        font-size: 19px;
+      }
+      .question-ky {
+        font-size: 15px;
+      }
+      .opt-ky {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-info">
+        <div class="brand-title">АВТОШКОЛА «ЛОГОС» | МАНАС</div>
+        <div class="brand-subtitle">@autoschoolmns • Теория + практика</div>
+      </div>
+      <div class="brand-badge">КҮНДӨЛҮК ТЕСТ</div>
+    </div>
+
+    <div class="daily-banner">
+      <span id="daily-date-label">📅 Бүгүнкү топтом (5 суроо)</span>
+      <span>Күн сайын жаңыланат</span>
+    </div>
+
+    <div id="quiz-screen">
+      <div class="no-image-box">
+        <div class="no-image-text-ky">СҮРӨТҮ ЖОК СУРОО</div>
+        <div class="no-image-text-ru">ВОПРОС БЕЗ РИСУНКА</div>
+      </div>
+
+      <div class="question-meta">
+        <span id="q-counter">Суроо 1 / 5</span>
+        <span id="q-ticket">КР ЖКЭ (ПДД КР)</span>
+      </div>
+
+      <div class="question-box">
+        <div id="question-ky" class="question-ky"></div>
+        <div id="question-ru" class="question-ru"></div>
+      </div>
+
+      <div id="options-list" class="options-list"></div>
+
+      <button id="next-btn" class="next-btn" type="button">Кийинки / Далее</button>
+
+      <div id="explanation-box" class="explanation-box">
+        <div class="explanation-header">Түшүндүрмө / Пояснение</div>
+        <div class="explanation-body">
+          <div id="exp-ky" class="exp-ky"></div>
+          <div id="exp-ru" class="exp-ru"></div>
+        </div>
+      </div>
+
+      <div id="pagination-bar" class="pagination-bar"></div>
+    </div>
+
+    <div id="result-card" class="result-card">
+      <div class="result-title">Бүгүнкү тест аяктады!</div>
+      <div id="result-score" class="result-score"></div>
+
+      <div class="promo-box">
+        <strong>Автошкола «ЛОГОС» (Манас ш.)</strong>
+        Айдоочулук күбөлүккө сапаттуу даярдоо • Теория + практика • Тажрыйбалуу инструкторлор
+        <div class="contact-list">
+          📍 Манас ш., Токтогул көч., 32/1<br />
+          📞 0559 088 120 | 0509 088 120 | 0507 214 121<br />
+          📲 Instagram: @autoschoolmns
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button id="restart-btn" class="restart-btn" type="button">Бүгүнкү тестти кайра өтүү</button>
+        <button id="new-mix-btn" class="new-mix-btn" type="button">Кошумча 5 жаңы суроо чыгаруу</button>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      «ЛОГОС» окуу борборунун автомектеби • @autoschoolmns
+    </div>
+  </div>
+
+  <script>
+    const questionBank = [
+      {
+        ky: "Кайсы учурда айдоочу «аргасыздан токтоо» (вынужденная остановка) жасаган болуп эсептелет?",
+        ru: "В каком случае водитель считается совершившим вынужденную остановку?",
+        options: [
+          { ky: "Жүргүнчүнү түшүрүү үчүн жолдун четине токтогондо", ru: "При остановке у края дороги для высадки пассажира" },
+          { ky: "Техникалык бузулуудан же жүктүн, айдоочунун абалынын кооптуулугунан улам кыймылды токтоткондо", ru: "При прекращении движения из-за технической неисправности или опасности, создаваемой грузом, состоянием водителя" },
+          { ky: "Жөө жүргүнчүгө жол берүү үчүн токтогондо", ru: "При остановке, чтобы уступить дорогу пешеходу" }
+        ],
+        correctIndex: 1,
+        expKy: "Жүргүнчү түшүрүү же жол берүү — кадимки токтоо. Ал эми техникалык бузулуудан же коркунучтан улам токтоо «аргасыздан токтоо» деп аталат.",
+        expRu: "Высадка пассажира или уступка дороги — обычная остановка. Прекращение движения из-за поломки или опасности — вынужденная остановка."
+      },
+      {
+        ky: "Караңгыда калың кар же нөшөрлөгөн жамгыр жаап жатканда, жол жакшы көрүнүшү үчүн кайсы жарык берүүчү приборлорду жандырган туура?",
+        ru: "Какие внешние световые приборы лучше использовать при движении в темное время суток во время сильного снегопада или дождя?",
+        options: [
+          { ky: "Алысты жарык кылуучу фараларды (дальний свет) гана", ru: "Только фары дальнего света" },
+          { ky: "Туманга каршы фараларды жакынкы жарык (ближний свет) менен бирге", ru: "Противотуманные фары совместно с ближним светом фар" },
+          { ky: "Габариттик отторду гана", ru: "Только габаритные огни" }
+        ],
+        correctIndex: 1,
+        expKy: "Калың карда же жамгырда алыскы жарык тамчылардан артка чагылып, жолду көрсөтпөй калат. Жакынкы жарык + туманга каршы фара эң туура.",
+        expRu: "В сильный снег или дождь дальний свет отражается от капель и ослепляет водителя. Лучше использовать ближний свет вместе с противотуманными фарами."
+      },
+      {
+        ky: "Эгерде жөө жүргүнчүлөр өткөөлүнөн кийин унаалар тыгында туруп калса, айдоочу кайсы жерге токтошу керек?",
+        ru: "Где должен остановиться водитель, если сразу за пешеходным переходом образовался затор?",
+        options: [
+          { ky: "Жөө жүргүнчүлөр өткөөлүнүн үстүнө", ru: "На самом пешеходном переходе" },
+          { ky: "Жөө жүргүнчүлөр өткөөлүнүн түз алдына", ru: "Непосредственно перед пешеходным переходом" },
+          { ky: "Жөө жүргүнчүлөр өткөөлүнөн 5 метр алыстыкта", ru: "За 5 метров до пешеходного перехода" }
+        ],
+        correctIndex: 1,
+        expKy: "Тыгында жөө жүргүнчүлөр өткөөлүн тосуп калбоо үчүн анын түз алдына токтоо милдеттүү (мында 5 метр аралык талап кылынбайт).",
+        expRu: "При заторе запрещается выезжать на пешеходный переход — необходимо остановиться непосредственно перед ним (требование 5 метров тут не действует)."
+      },
+      {
+        ky: "Бурулушта алдыңкы дөңгөлөктөрү тартуучу (передний привод) унаанын арткы огу тайып (занос) кетти. Сиздин аракетиңиз?",
+        ru: "На повороте возник занос задней оси переднеприводного автомобиля. Ваши действия?",
+        options: [
+          { ky: "Газды акырын көбөйтүп, рулду бурулуш тарапка багыттап кыймылды түздөө", ru: "Слегка увеличить подачу топлива, корректируя направление движения рулевым колесом" },
+          { ky: "Тормозду кескин басып, унааны токтотуу", ru: "Резко нажать на педаль тормоза" },
+          { ky: "Газды коё берип, рулду тайыган тарапка каршы буруу", ru: "Сбросить газ и повернуть руль в сторону, противоположную заносу" }
+        ],
+        correctIndex: 0,
+        expKy: "Алдыңкы тартуучу унаада газды бир аз кошкондо алдыңкы дөңгөлөктөр унааны алдыга тартып, тайып бараткан арткы бөлүктү түздөп кетет.",
+        expRu: "На переднем приводе легкое добавление газа вытягивает автомобиль вперед и стабилизирует заднюю ось. Торможение только усилит занос."
+      },
+      {
+        ky: "Сиз жашыл светофордо солго буруласыз. Трамвайдын Т-түрүндөгү ак светофорунда үстүнкү 3 чырак күйүп, астынкысы өчүп турат. Ким биринчи өтөт?",
+        ru: "Вы поворачиваете налево на зеленый сигнал светофора. У трамвая на Т-образном светофоре горят верхние 3 сигнала, нижний выключен. Кто проедет первым?",
+        options: [
+          { ky: "Трамвайга жол берем", ru: "Уступлю дорогу трамваю" },
+          { ky: "Кесилиштен мен биринчи өтөм", ru: "Проеду перекресток первым" },
+          { ky: "Трамвай түз жүрсө гана жол берем", ru: "Уступлю, только если трамвай едет прямо" }
+        ],
+        correctIndex: 1,
+        expKy: "Т-светофордо астынкы чырак өчүп турса, трамвайга жүрүүгө тыюу салынат. Демек, сиз жашыл светофордо биринчи өтөсүз.",
+        expRu: "Если на Т-образном светофоре нижний сигнал выключен, движение трамваю запрещено. Вы проедете перекресток первым."
+      },
+      {
+        ky: "Авариялык жарык сигнализациясы бузулган же жок унааны сүйрөөдө (буксировка) аны кантип белгилөө керек?",
+        ru: "Как необходимо обозначить буксируемый автомобиль при отсутствии или неисправности аварийной сигнализации?",
+        options: [
+          { ky: "Габариттик отторду жандыруу", ru: "Включить габаритные огни" },
+          { ky: "Арткы туманга каршы фонарды жандыруу", ru: "Включить задний противотуманный фонарь" },
+          { ky: "Сүйрөлүп бараткан унаанын арткы бөлүгүнө авариялык токтоо белгисин бекитүү", ru: "Установить на задней части буксируемого автомобиля знак аварийной остановки" }
+        ],
+        correctIndex: 2,
+        expKy: "Авариялык сигнализациясы иштебеген сүйрөлүп бараткан унаанын арткы бөлүгүнө авариялык токтоо белгиси (үч бурчтук) бекитилиши шарт.",
+        expRu: "При отсутствии или неисправности аварийной сигнализации на задней части буксируемого ТС должен быть закреплен знак аварийной остановки."
+      },
+      {
+        ky: "Калктуу конуштардан тышкары жерде жеңил унаалардын эң жогорку уруксат берилген ылдамдыгы кандай (автомагистралдан башка жолдордо)?",
+        ru: "С какой максимальной скоростью разрешается движение легковым автомобилям вне населенных пунктов на дорогах, не относящихся к автомагистралям?",
+        options: [
+          { ky: "70 км/саат", ru: "70 км/ч" },
+          { ky: "90 км/саат", ru: "90 км/ч" },
+          { ky: "110 км/саат", ru: "110 км/ч" }
+        ],
+        correctIndex: 1,
+        expKy: "КР ЖКЭ боюнча калктуу конуштардан тышкары кадимки жолдордо жеңил унааларга 90 км/сааттан ашпоого уруксат берилет.",
+        expRu: "По ПДД КР вне населенных пунктов на обычных дорогах легковым автомобилям разрешается движение со скоростью не более 90 км/ч."
+      },
+      {
+        ky: "Кайсы учурда башка унааны озуп өтүүгө (обгон) ТЫЮУ САЛЫНАТ?",
+        ru: "В каком из перечисленных случаев обгон ЗАПРЕЩЕН?",
+        options: [
+          { ky: "Жөө жүргүнчүлөр өткөөлүндө (жөө адамдар бар же жок экендигине карабастан)", ru: "На пешеходном переходе (независимо от наличия на нем пешеходов)" },
+          { ky: "Жолдун түз тилкесинде көрүнүү жетиштүү болгондо", ru: "На прямом участке дороги при достаточной видимости" },
+          { ky: "Башкы жолдо бара жатканда жөнгө салынбаган кесилиште", ru: "На нерегулируемом перекрестке при движении по главной дороге" }
+        ],
+        correctIndex: 0,
+        expKy: "Жөө жүргүнчүлөр өткөөлүндө жөө адамдар болбосо да озуп өтүүгө (обгон) катуу тыюу салынат.",
+        expRu: "На пешеходных переходах обгон запрещен независимо от того, есть ли на них пешеходы."
+      },
+      {
+        ky: "«Үн сигналын берүүгө тыюу салынат» белгиси (3.26) турган жерде сигналды качан колдонууга болот?",
+        ru: "Когда можно подать звуковой сигнал в зоне знака 3.26 «Подача звукового сигнала запрещена»?",
+        options: [
+          { ky: "Алдыдагы унааны шаштыруу үчүн", ru: "Чтобы поторопить впереди идущий автомобиль" },
+          { ky: "Жол-транспорт кырсыгын алдын алуу үчүн гана", ru: "Только для предотвращения дорожно-транспортного происшествия" },
+          { ky: "Тааныштарды чакыруу үчүн", ru: "Для привлечения внимания знакомых" }
+        ],
+        correctIndex: 1,
+        expKy: "3.26 белгиси турган жерде үн сигналын жол кырсыгынын алдын алуу үчүн гана колдонууга болот.",
+        expRu: "В зоне знака 3.26 звуковой сигнал разрешён только для предотвращения ДТП."
+      },
+      {
+        ky: "Айдоочуга унаа башкаруу учурунда телефонду колдонууга кандай учурда уруксат берилет?",
+        ru: "В каком случае водителю разрешается пользоваться телефоном во время движения?",
+        options: [
+          { ky: "Тыгында акырын жылып бара жатканда", ru: "При медленном движении в пробке" },
+          { ky: "Колду бош кармоочу техникалык каражаттарды (hands-free, громкая связь) колдонгондо", ru: "При использовании технических устройств, позволяющих вести переговоры без использования рук" },
+          { ky: "Кыска SMS билдирүү окуп жатканда", ru: "При чтении коротких сообщений" }
+        ],
+        correctIndex: 1,
+        expKy: "Кыймыл учурунда телефонду колго кармап сүйлөшүүгө тыюу салынат; болгону «hands-free» (колду бош кармоочу) түзүлүштөрү аркылуу уруксат.",
+        expRu: "Пользоваться телефоном во время движения разрешается только при наличии гарнитуры или громкой связи (без использования рук)."
+      },
+      {
+        ky: "Темир жол өткөөлүнөн канча метр жакын аралыкта унааны токтотуп коюуга (стоянка) тыюу салынат?",
+        ru: "На каком расстоянии ближе от железнодорожного переезда запрещена стоянка транспортных средств?",
+        options: [
+          { ky: "15 метрден жакын", ru: "Ближе 15 метров" },
+          { ky: "30 метрден жакын", ru: "Ближе 30 метров" },
+          { ky: "50 метрден жакын", ru: "Ближе 50 метров" }
+        ],
+        correctIndex: 2,
+        expKy: "Темир жол өткөөлүнүн эки тарабынан тең 50 метрден жакын аралыкта унааны токтотуп коюуга (стоянка) тыюу салынат.",
+        expRu: "Стоянка запрещается ближе 50 метров по обе стороны от железнодорожных переездов."
+      },
+      {
+        ky: "Светофордун жашыл түсү күйүп-өчүп (мигающий зеленый) баштаса, бул эмнени билдирет?",
+        ru: "Что означает мигание зеленого сигнала светофора?",
+        options: [
+          { ky: "Кыймылга тыюу салынат, дароо токтоо керек", ru: "Движение запрещено, необходимо немедленно остановиться" },
+          { ky: "Кыймылга уруксат берет жана анын убактысы бүтүп, жакында тыюу салуучу сигнал күйөрүн эскертет", ru: "Разрешает движение и информирует, что время его действия истекает и вскоре будет включен запрещающий сигнал" },
+          { ky: "Светофор бузулуп калганын билдирет", ru: "Информирует о неисправности светофора" }
+        ],
+        correctIndex: 1,
+        expKy: "Күйүп-өчкөн жашыл сигнал жүрүүгө уруксат берет, бирок жакында сары/кызыл сигнал күйөрүн эскертет.",
+        expRu: "Зеленый мигающий сигнал разрешает движение и предупреждает, что скоро включится запрещающий сигнал."
+      },
+      {
+        ky: "Автомагистралда кайсы аракетке ТЫЮУ САЛЫНАТ?",
+        ru: "Какое действие ЗАПРЕЩЕНО на автомагистрали?",
+        options: [
+          { ky: "100 км/саат ылдамдык менен жүрүүгө", ru: "Движение со скоростью 100 км/ч" },
+          { ky: "Арткы жүрүш (задний ход) менен жүрүүгө", ru: "Движение задним ходом" },
+          { ky: "Жүк ташуучу унаалардын жүрүүсүнө", ru: "Движение грузовых автомобилей" }
+        ],
+        correctIndex: 1,
+        expKy: "Автомагистралда арткы жүрүш (задний ход) менен жүрүүгө жана атайын белгиленбеген жерден артка бурулууга катуу тыюу салынат.",
+        expRu: "На автомагистралях запрещается движение задним ходом и разворот в технологических разрывах разделительной полосы."
+      },
+      {
+        ky: "Кесилиште жөнгө салуучу (регулировщик) менен светофордун сигналдары бири-бирине карама-каршы келип калса, айдоочу кимге баш ийиши керек?",
+        ru: "Кому должен подчиняться водитель, если сигналы регулировщика противоречат сигналам светофора?",
+        options: [
+          { ky: "Светофордун сигналдарына", ru: "Сигналам светофора" },
+          { ky: "Жөнгө салуучунун сигналдарына", ru: "Сигналам регулировщика" },
+          { ky: "Жол белгилерине", ru: "Дорожным знакам" }
+        ],
+        correctIndex: 1,
+        expKy: "Жөнгө салуучунун сигналдары светофордун жана жол белгилеринин талаптарынан жогору турат.",
+        expRu: "Сигналы регулировщика имеют приоритет над сигналами светофора и дорожными знаками."
+      }
+    ];
+
+    const QUESTIONS_PER_DAY = 5;
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+
+    function getDaySeed() {
+      const now = new Date();
+      return now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    }
+
+    function formatTodayDate() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      return `${dd}.${mm}.${yyyy}`;
+    }
+
+    function seededShuffle(array, seed) {
+      const arr = array.slice();
+      let s = seed;
+      for (let i = arr.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = Math.floor((s / 233280) * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function loadDailySet(offsetSeed = 0) {
+      const seed = getDaySeed() + offsetSeed;
+      const shuffled = seededShuffle(questionBank, seed);
+      currentQuestions = shuffled.slice(0, QUESTIONS_PER_DAY);
+      currentIndex = 0;
+      userAnswers = new Array(currentQuestions.length).fill(null);
+
+      document.getElementById("daily-date-label").textContent =
+        `📅 ${formatTodayDate()} • Күндүн топтому (${QUESTIONS_PER_DAY} суроо)`;
+    }
+
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultCard = document.getElementById("result-card");
+    const qCounter = document.getElementById("q-counter");
+    const questionKy = document.getElementById("question-ky");
+    const questionRu = document.getElementById("question-ru");
+    const optionsList = document.getElementById("options-list");
+    const nextBtn = document.getElementById("next-btn");
+    const explanationBox = document.getElementById("explanation-box");
+    const expKy = document.getElementById("exp-ky");
+    const expRu = document.getElementById("exp-ru");
+    const paginationBar = document.getElementById("pagination-bar");
+    const resultScore = document.getElementById("result-score");
+    const restartBtn = document.getElementById("restart-btn");
+    const newMixBtn = document.getElementById("new-mix-btn");
+
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      const selected = userAnswers[currentIndex];
+
+      qCounter.textContent = `Суроо ${currentIndex + 1} / ${currentQuestions.length}`;
+      questionKy.textContent = q.ky;
+      questionRu.textContent = q.ru;
+      optionsList.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        if (selected !== null) {
+          btn.classList.add("locked");
+          if (idx === q.correctIndex) {
+            btn.classList.add("correct");
+          } else if (idx === selected) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        const circle = document.createElement("span");
+        circle.className = "radio-circle";
+        const dot = document.createElement("span");
+        dot.className = "radio-dot";
+        circle.appendChild(dot);
+
+        const textsWrap = document.createElement("div");
+        textsWrap.className = "option-texts";
+
+        const kySpan = document.createElement("span");
+        kySpan.className = "opt-ky";
+        kySpan.textContent = opt.ky;
+
+        const ruSpan = document.createElement("span");
+        ruSpan.className = "opt-ru";
+        ruSpan.textContent = opt.ru;
+
+        textsWrap.appendChild(kySpan);
+        textsWrap.appendChild(ruSpan);
+
+        btn.appendChild(circle);
+        btn.appendChild(textsWrap);
+
+        btn.addEventListener("click", () => handleSelect(idx));
+        optionsList.appendChild(btn);
+      });
+
+      if (selected !== null) {
+        expKy.textContent = q.expKy;
+        expRu.textContent = q.expRu;
+        explanationBox.classList.add("visible");
+      } else {
+        explanationBox.classList.remove("visible");
+      }
+
+      nextBtn.textContent =
+        currentIndex === currentQuestions.length - 1
+          ? "Жыйынтыкты көрүү / Показать результат"
+          : "Кийинки / Далее";
+
+      renderPagination();
+    }
+
+    function handleSelect(idx) {
+      if (userAnswers[currentIndex] !== null) return;
+      userAnswers[currentIndex] = idx;
+      renderQuestion();
+    }
+
+    function renderPagination() {
+      paginationBar.innerHTML = "";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "page-btn";
+      prevBtn.textContent = "<";
+      prevBtn.addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+      paginationBar.appendChild(prevBtn);
+
+      currentQuestions.forEach((q, idx) => {
+        const pBtn = document.createElement("button");
+        pBtn.type = "button";
+        pBtn.className = "page-btn";
+        pBtn.textContent = idx + 1;
+
+        if (idx === currentIndex) {
+          pBtn.classList.add("active");
+        }
+        if (userAnswers[idx] !== null) {
+          if (userAnswers[idx] === q.correctIndex) {
+            pBtn.classList.add("answered-correct");
+          } else {
+            pBtn.classList.add("answered-wrong");
+          }
+        }
+
+        pBtn.addEventListener("click", () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+        paginationBar.appendChild(pBtn);
+      });
+
+      const nextPageBtn = document.createElement("button");
+      nextPageBtn.type = "button";
+      nextPageBtn.className = "page-btn";
+      nextPageBtn.textContent = ">";
+      nextPageBtn.addEventListener("click", () => {
+        if (currentIndex < currentQuestions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        }
+      });
+      paginationBar.appendChild(nextPageBtn);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      let correctCount = 0;
+      currentQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correctIndex) {
+          correctCount++;
+        }
+      });
+
+      quizScreen.style.display = "none";
+      resultScore.innerHTML = `Сиз <b>${currentQuestions.length}</b> суроодон <b>${correctCount}</b> туура жооп бердиңиз.<br><span style="font-size:13px;color:#666;">Вы правильно ответили на ${correctCount} из ${currentQuestions.length} вопросов.</span>`;
+      resultCard.classList.add("visible");
+    }
+
+    restartBtn.addEventListener("click", () => {
+      userAnswers = new Array(currentQuestions.length).fill(null);
+      currentIndex = 0;
+      resultCard.classList.remove("visible");
+      quizScreen.style.display = "block";
+      renderQuestion();
+    });
+
+    let extraCounter = 1;
+    newMixBtn.addEventListener("click", () => {
+      loadDailySet(extraCounter++);
+      resultCard.classList.remove("visible");
+      quizScreen.style.display = "block";
+      renderQuestion();
+    });
+
+    loadDailySet(0);
+    renderQuestion();
+  </script>
+</body>
+</html>
