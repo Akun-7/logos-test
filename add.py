@@ -14,6 +14,8 @@ assert len(new) == 5, '5 суроо керек'
 for q in new:
     assert all(q.get(k) for k in ('ky','ru','expKy','expRu','clause')), 'бош талаа'
     assert len(q['options']) == 3 and all(o['ky'] and o['ru'] for o in q['options']), '3 вариант'
+    for t in [q['ky'], q['expKy']] + [o['ky'] for o in q['options']]:
+        assert not re.search(r'\((?![^)]*\d)[^)]*\)', t), 'кыргызча текстте кашаа ичинде орусча сөз болбосун: ' + t
     assert q['correctIndex'] in (0,1,2), 'correctIndex'
     assert norm(q['ky']) not in seen, 'кайталанган суроо: ' + q['ky']
     seen.add(norm(q['ky']))
