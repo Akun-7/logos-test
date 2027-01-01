@@ -517,6 +517,7 @@
     </div>
   </div>
 
+  <script src="daily.js"></script>
   <script>
     const questionBank = [
       {
@@ -689,6 +690,9 @@
       }
     ];
 
+    const latestDay = typeof DAILY !== "undefined" && DAILY.length ? DAILY[DAILY.length - 1] : null;
+    if (typeof DAILY !== "undefined") DAILY.forEach(d => questionBank.push(...d.questions));
+
     const QUESTIONS_PER_DAY = 5;
     let currentQuestions = [];
     let currentIndex = 0;
@@ -721,7 +725,7 @@
     function loadDailySet(offsetSeed = 0) {
       const seed = getDaySeed() + offsetSeed;
       const shuffled = seededShuffle(questionBank, seed);
-      currentQuestions = shuffled.slice(0, QUESTIONS_PER_DAY);
+      currentQuestions = offsetSeed === 0 && latestDay ? latestDay.questions : shuffled.slice(0, QUESTIONS_PER_DAY);
       currentIndex = 0;
       userAnswers = new Array(currentQuestions.length).fill(null);
 
